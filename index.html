@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyBologna · Documentazione</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#1c1411);--ink:light-dark(#2a1610,#f6e9dc);--mute:light-dark(#7a5a4c,#c4a898);--line:light-dark(#ead8c6,#3b2a22);--acc:#b8432a;--soft:light-dark(#f6e6d6,#2c1e18)}
+:root[lang=en] .l-it,:root:not([lang=en]) .l-en{display:none}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
+a{color:var(--acc)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:12px max(20px,calc(50% - 600px))}
+header b{font-weight:800;font-size:18px;flex:1}
+header a,header button{font:600 15px Archivo,sans-serif;color:var(--ink);text-decoration:none;background:var(--soft);border:0;border-radius:10px;padding:9px 14px;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:8px}
+header a.map{background:var(--acc);color:#fff}
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1200px;margin:0 auto;padding:32px 20px 80px}
+nav{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;font-size:15px}
+nav p{margin:18px 0 4px;font-weight:800}
+nav p span{color:var(--acc);margin-right:6px}
+nav a{display:block;color:var(--mute);text-decoration:none;padding:3px 0 3px 22px}
+nav a:hover{color:var(--ink)}
+main{max-width:760px}
+h1{font-size:44px;line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
+.lead{font-size:20px;color:var(--mute);margin:0 0 24px}
+h2{font-size:32px;margin:72px 0 8px;letter-spacing:-.01em;border-top:2px solid var(--ink);padding-top:16px}
+h2 span{color:var(--acc);margin-right:12px}
+h3{font-size:21px;margin:40px 0 6px}
+figure{margin:24px 0}
+figure img{width:100%;height:auto;display:block;border-radius:10px;background:var(--soft)}
+figure img.nudo{background:none;border-radius:0}
+figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:800;border-bottom:2px solid var(--ink)}
+code{font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:5px}
+.nota{background:var(--soft);border-radius:10px;padding:12px 16px;font-size:15px}
+footer{border-top:1px solid var(--line);padding:28px max(20px,calc(50% - 600px));font-size:15px;color:var(--mute)}
+@media (max-width:860px){.wrap{display:block}nav{position:static;max-height:none;margin-bottom:24px;columns:2}nav p{break-after:avoid}h1{font-size:34px}header b{font-size:16px}}
+@media (max-width:520px){nav{columns:1}header{gap:8px}header a,header button{padding:8px 10px}}
+@media(max-width:700px){table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<header>
+  <b><span class="l-it">TinyBologna · Documentazione</span><span class="l-en">TinyBologna · Docs</span></b>
+  <button id="lang" aria-label="English / Italiano"><span class="l-it">English</span><span class="l-en">Italiano</span></button>
+</header>
+
+<div class="wrap">
+<nav aria-label="Indice">
+  <div class="l-it">
+    <p><span>01</span>Il progetto</p>
+    <a href="#autori">Autori</a><a href="#simili">Progetti simili</a><a href="#idee">Idee da altri progetti</a><a href="#fonti">Fonti dei dati</a><a href="#licenze">Fonti e licenze</a>
+    <p><span>02</span>Metodo</p>
+    <a href="#perche">Perché un render prima del disegno</a><a href="#rilievo">Il rilievo</a><a href="#render">Il render</a><a href="#stile">Lo stile</a><a href="#inchiostro">Il disegno a inchiostro</a><a href="#giunte">Senza giunte</a><a href="#tessere">Tessere e livelli</a><a href="#notte">Giorno e notte</a><a href="#provincia">La provincia</a><a href="#storia">Bologna nella storia</a><a href="#feste">Le feste</a><a href="#mano">Modellati a mano</a><a href="#viva">La città che si muove</a><a href="#agenti">Lavorare con agenti AI</a><a href="#vero">Cosa è vero e cosa no</a><a href="#stato">Stato del lavoro</a>
+    <p><span>03</span>Dati e privacy</p>
+    <a href="#dispositivo">Sul tuo dispositivo</a><a href="#richieste">Richieste ad altri servizi</a><a href="#non">Cosa non si raccoglie</a>
+  </div>
+  <div class="l-en">
+    <p><span>01</span>The project</p>
+    <a href="#autori-en">Authors</a><a href="#simili-en">Related projects</a><a href="#idee-en">Ideas from other projects</a><a href="#fonti-en">Data sources</a><a href="#licenze-en">Sources and licences</a>
+    <p><span>02</span>Method</p>
+    <a href="#perche-en">Why a render before the drawing</a><a href="#rilievo-en">The survey</a><a href="#render-en">The render</a><a href="#stile-en">The style</a><a href="#inchiostro-en">The ink drawing</a><a href="#giunte-en">No seams</a><a href="#tessere-en">Tiles and levels</a><a href="#notte-en">Day and night</a><a href="#provincia-en">The province</a><a href="#storia-en">Bologna through time</a><a href="#feste-en">Festivities</a><a href="#mano-en">Hand-modelled</a><a href="#viva-en">The moving city</a><a href="#agenti-en">Working with AI agents</a><a href="#vero-en">What is real and what is not</a><a href="#stato-en">Progress</a>
+    <p><span>03</span>Data and privacy</p>
+    <a href="#dispositivo-en">On your device</a><a href="#richieste-en">Requests to other services</a><a href="#non-en">What is not collected</a>
+  </div>
+</nav>
+
+<main>
+<!-- ======================= ITALIANO ======================= -->
+<div class="l-it" lang="it">
+<h1>TinyBologna</h1>
+<p class="lead">Tutto il Comune di Bologna disegnato a inchiostro, da quattro lati, e attorno il resto della Città metropolitana. Gli autobus seguono l'orario, i treni e gli aerei sono quelli veri e la luce segue l'ora di Bologna.</p>
+<figure><img src="images/territorio.webp" width="1190" height="590" alt="Vista di tutto il Comune di Bologna con i colli a sud e la pianura a nord, circondato dagli altri comuni della Città metropolitana"><figcaption>Il Comune intero. Attorno, la provincia a un quarto del dettaglio.</figcaption></figure>
+
+<h2 id="progetto"><span>01</span>Il progetto</h2>
+<p>TinyBologna è una mappa gratuita e senza scopo commerciale. Mostra la città come un'illustrazione che si può esplorare: si trascina, si ingrandisce, si ruota di 90 gradi e si cerca una via, una fermata o un monumento. Non è una foto aerea: la forma della città viene dai dati, il tratto da un modello di immagini.</p>
+
+<h3 id="autori">Autori</h3>
+<p>Realizzata da <a href="https://www.linkedin.com/in/benedetta-baldini/">Benedetta Baldini</a> e <a href="https://www.linkedin.com/in/lorenzo-lamberti/">Lorenzo Lamberti</a>.</p>
+
+<h3 id="simili">Progetti simili</h3>
+<p>Il metodo viene da altre mappe isometriche di città, ognuna con un'idea propria.</p>
+<table>
+<tr><th>Progetto</th><th>Città</th><th>Che cosa ne abbiamo preso</th></tr>
+<tr><td><a href="https://tiny.london/how/">Tiny London</a></td><td>Londra</td><td>L'idea di partenza: un render 3D fedele, ridisegnato da un modello di immagini.</td></tr>
+<tr><td><a href="https://iso.sloptoronto.ca/how">Isometric Toronto</a></td><td>Toronto</td><td>Il disegno a blocchi che continua quelli già fatti e le tessere a più livelli.</td></tr>
+<tr><td><a href="https://zurich.isomap.app/">Zürich, isometrisch</a></td><td>Zurigo</td><td>Il riferimento per lo stile, i quattro lati e la città che vive sopra il disegno.</td></tr>
+<tr><td><a href="https://isometricistanbul.com/en/docs">Isometric Istanbul</a></td><td>Istanbul</td><td>Questa pagina: come documentare dati, metodo e privacy.</td></tr>
+<tr><td><a href="https://tinyrome.com/">Tiny Rome</a></td><td>Roma</td><td>I luoghi famosi da cui “volare”, e la storia della città raccontata nel punto in cui è successa.</td></tr>
+<tr><td><a href="https://sezlab.dev/amsterdam/">Isometric Amsterdam</a></td><td>Amsterdam</td><td>La scheda di ogni edificio (anno, altezza, foto), la vista per anno di costruzione e la cartolina della vista.</td></tr>
+<tr><td><a href="https://isocincy.com/">IsoCincy</a></td><td>Cincinnati</td><td>Il fiume che sale: l'acqua riempie il terreno vero fino al livello scelto.</td></tr>
+</table>
+
+<h3 id="idee">Idee da altri progetti</h3>
+<p>La prima parte c'è già: il pulsante <b>Bologna nella storia</b> apre una linea del tempo con le torri scomparse, la terza cerchia di mura e la funivia di San Luca (vedi sotto). Le altre idee sono le prossime da costruire.</p>
+<table>
+<tr><th>Idea</th><th>Da</th><th>Come a Bologna</th></tr>
+<tr><td>Luoghi</td><td>Tiny Rome</td><td>Un elenco di luoghi (torri, piazze, chiese, musei, portici di San Luca) che porta la vista sul posto, con una scheda breve e il link a Bologna Welcome.</td></tr>
+<tr><td>Storia</td><td>Tiny Rome</td><td>La storia di Bologna in tappe, ognuna nel punto della mappa dove è successa: la Bononia romana, le cerchie di mura, le torri, i canali, l'Università.</td></tr>
+<tr><td>Scheda dell'edificio</td><td>Isometric Amsterdam</td><td>Un clic su un edificio mostra altezza (dal rilievo), anno o epoca di costruzione e una foto con autore e licenza. Le altezze ci sono già; per le epoche serve una fonte del Comune.</td></tr>
+<tr><td>Vista per epoca</td><td>Isometric Amsterdam</td><td>Gli edifici colorati per epoca: il centro medievale, la Bolognina di fine Ottocento, i quartieri del dopoguerra.</td></tr>
+<tr><td>Cartolina</td><td>Isometric Amsterdam</td><td>Salvare la vista come immagine e copiare un link che riapre la mappa nello stesso punto, alla stessa ora.</td></tr>
+<tr><td>Acqua che sale</td><td>IsoCincy</td><td>Reno, Savena e i torrenti tombati sotto la città, come il Ravone uscito nelle strade a ottobre 2024. Il terreno del rilievo laser permette di riempire d'acqua le zone basse; le aree a rischio sono nelle mappe di pericolosità del Piano di gestione del rischio alluvioni (PGRA) del distretto del Po. Va mostrato come scenario, non come previsione.</td></tr>
+</table>
+
+<h3 id="fonti">Fonti dei dati</h3>
+<p><b>Comune di Bologna.</b> Il Comune pubblica una nuvola di punti LiDAR del 2026 (circa 40 punti al metro quadro), un'ortofoto del 2024 a 10 cm, la Carta Tecnica Comunale con circa 65.000 corpi di fabbrica e i portici, e le aree statistiche. Da qui vengono terreno, tetti, alberi, edifici, colori e confine. La nuvola serve solo a costruire il render; non viene pubblicata.</p>
+<p><b>OpenStreetMap.</b> Strade, binari, lampioni e nomi dei luoghi. Fuori dal Comune anche sagome degli edifici, confini dei comuni e frazioni.</p>
+<p><b>Fuori dal Comune.</b> Il terreno è TINITALY 1.1 dell'INGV, a 10 m. I colori vengono dall'ortofoto AGEA 2023 della Regione Emilia-Romagna, a 1 m. L'altezza degli alberi viene dalla mappa delle chiome di Meta e World Resources Institute.</p>
+<p><b>Dati in diretta.</b> Orari TPER per gli autobus, ViaggiaTreno e Italo in viaggio per i treni, adsb.fi e adsbdb.com per gli aerei, Open-Meteo per il meteo, l'agenda di Bologna Cultura per gli eventi.</p>
+
+<h3 id="licenze">Fonti e licenze</h3>
+<table>
+<tr><th>Fonte</th><th>Usata per</th><th>Titolare</th><th>Licenza o condizioni</th></tr>
+<tr><td>Nuvola di punti LiDAR 2026</td><td>Terreno, tetti, chiome</td><td>Comune di Bologna</td><td>Licenza non indicata nel catalogo del Comune</td></tr>
+<tr><td>Ortofoto 2024</td><td>Colori di tetti e suolo</td><td>Comune di Bologna</td><td>ODbL</td></tr>
+<tr><td>Carta Tecnica Comunale, aree statistiche</td><td>Edifici, portici, confine, quartieri</td><td>Comune di Bologna</td><td>CC BY 4.0</td></tr>
+<tr><td>Origini di Bologna</td><td>Torri scomparse, mura e porte</td><td>Comune di Bologna</td><td>CC BY 4.0</td></tr>
+<tr><td>Agenda di Bologna Cultura</td><td>Eventi del giorno</td><td>Comune di Bologna</td><td>CC BY 4.0</td></tr>
+<tr><td>OpenStreetMap</td><td>Strade, nomi; edifici e confini fuori dal Comune</td><td>OpenStreetMap contributors</td><td>ODbL</td></tr>
+<tr><td>Orari GTFS</td><td>Autobus</td><td>TPER</td><td>CC BY 3.0 IT</td></tr>
+<tr><td>TINITALY 1.1</td><td>Terreno della provincia</td><td>INGV</td><td>CC BY 4.0</td></tr>
+<tr><td>Ortofoto AGEA 2023</td><td>Colori della provincia</td><td>Regione Emilia-Romagna, AGEA</td><td>Condizioni non indicate dal servizio WMS regionale</td></tr>
+<tr><td>Canopy height v1</td><td>Alberi della provincia</td><td>Meta, World Resources Institute</td><td>CC BY 4.0</td></tr>
+<tr><td>adsb.fi, adsbdb.com</td><td>Aerei e rotte</td><td>adsb.fi, adsbdb</td><td>adsb.fi: uso personale e non commerciale, con citazione. adsbdb: le rotte non si possono ripubblicare senza permesso</td></tr>
+<tr><td>ViaggiaTreno, Italo in viaggio</td><td>Orari e ritardi dei treni</td><td>Trenitalia, Italo</td><td>Consultazione personale e non commerciale, secondo le note legali di Trenitalia e Italo</td></tr>
+<tr><td>Open-Meteo</td><td>Meteo</td><td>Open-Meteo</td><td>Dati CC BY 4.0; servizio gratuito solo per uso non commerciale</td></tr>
+<tr><td>Bollettino e link alle webcam di Corno alle Scale</td><td>Scheda della neve</td><td>Corno alle Scale SRL</td><td>Riuso vietato senza autorizzazione scritta</td></tr>
+<tr><td>Blue Marble; texture di Solar System Scope</td><td>Terra, nubi e Luna</td><td>NASA; Solar System Scope</td><td>Pubblico dominio; CC BY 4.0</td></tr>
+<tr><td>Modello generativo locale, simile a quanto fatto a <a href="https://tiny.london/">Tiny London</a></td><td>Disegno a inchiostro</td><td></td><td>Uso non commerciale</td></tr>
+</table>
+
+<h2 id="metodo"><span>02</span>Metodo</h2>
+
+<h3 id="perche">Perché un render prima del disegno</h3>
+<p>Un modello di immagini lasciato libero inventa: sposta le strade, aggiunge piani, pianta alberi in piazza. Per questo la città viene prima ricostruita in 3D dai dati e resa come immagine, con le misure giuste. Solo dopo il modello la ridisegna, e gli si chiede di non spostare nulla.</p>
+<figure><img src="images/petronio.webp" width="1252" height="493" alt="A sinistra il render 3D di San Petronio e Piazza Maggiore, a destra lo stesso punto ridisegnato a inchiostro"><figcaption>San Petronio e Piazza Maggiore, visti da nord-ovest. A sinistra il render ricostruito dai dati, a destra il disegno a inchiostro dello stesso punto.</figcaption></figure>
+
+<h3 id="rilievo">Il rilievo</h3>
+<p>Dalla nuvola di punti (circa 5,9 miliardi di punti sull'area del Comune) un programma ricava su una griglia da 10 cm il terreno, la forma delle falde dei tetti e l'altezza delle chiome. Le sagome degli edifici vengono dalla Carta Tecnica, i colori dall'ortofoto. Il server del Comune a volte consegna blocchi della nuvola corrotti: ogni blocco viene controllato e riscaricato se serve. Le griglie occupano circa 213 GB.</p>
+
+<h3 id="render">Il render</h3>
+<p>Il render è una proiezione ortografica isometrica, a 8 pixel per metro, in quattro direzioni: la città si guarda da sud-est, nord-est, nord-ovest e sud-ovest. Ogni riquadro è di 1024 × 1024 pixel, cioè 128 metri. Le facciate non si vedono dall'alto, quindi finestre, porte, arcate e intonaci sono ricostruiti secondo il tipo di edificio. Accanto a ogni riquadro il render salva una maschera con il tipo di superficie (suolo, tetto, muro, finestra, albero) e la profondità: servono a nascondere i mezzi dietro agli edifici e ad accendere le finestre di notte.</p>
+
+<h3 id="stile">Lo stile</h3>
+<p>Il prompt dice come disegnare, mai che cosa: linee a inchiostro nette, colori piatti e naturali, ombre morbide, luce di mezzogiorno; prima di tutto fedeltà, nessuna aggiunta. Quando nominava gli alberi, il modello li piantava in Piazza Maggiore. Le scelte di stile sono state fatte guardando i risultati, riquadro per riquadro, con Zurigo come riferimento: colori veri degli edifici, niente effetto cartone animato, tratto nitido anche da vicino.</p>
+<figure><img src="images/strade.webp" width="1252" height="700" alt="Render e disegno a inchiostro di una zona del centro con strade strette e tetti in coppi"><figcaption>Lo stesso confronto in una zona di strade strette: il disegno segue le sagome del render e cambia solo il tratto.</figcaption></figure>
+
+<h3 id="inchiostro">Il disegno a inchiostro</h3>
+<p>Per il disegno abbiamo usato un modello generativo locale, simile a quanto fatto a <a href="https://tiny.london/">Tiny London</a>, senza addestramento aggiuntivo: riceve il render come immagine di riferimento e lo ridisegna in quattro passi. Lavora su una NVIDIA L40S, prenotata tramite la coda Slurm del server. I riquadri si disegnano a blocchi di 10 × 8, dal centro verso l'esterno: un blocco richiede circa 9-11 minuti, cioè 7-8 secondi per riquadro, e appena finito va in pagina. Dove l'inchiostro non è ancora pronto la pagina mostra il render.</p>
+
+<h3 id="giunte">Senza giunte</h3>
+<p>Un modello di immagini disegna bene finestre da 1024 pixel, ma due finestre vicine disegnate separatamente non combaciano. Qui ogni blocco è un'unica immagine latente: il modello la lavora per finestre sovrapposte ogni 896 pixel, spostate di 448 a ogni passo dispari, e le previsioni si fondono. I riquadri già disegnati attorno restano fissi e il modello li vede a ogni passo, quindi il blocco nuovo li continua. Il rumore dipende solo dalla posizione: ridisegnare lo stesso blocco dà lo stesso risultato.</p>
+
+<h3 id="tessere">Tessere e livelli</h3>
+<p>Dai disegni si ricava una piramide di tessere WebP, dal livello 3 (8 pixel per metro) fino al livello -7, dove tutta la provincia sta in una schermata. La pagina carica solo le tessere visibili al livello più vicino allo zoom. Le quattro direzioni hanno tessere separate: ruotare la vista vuol dire passare a un altro disegno, non girare un'immagine.</p>
+
+<h3 id="notte">Giorno e notte</h3>
+<p>Ogni tessera ha una versione di giorno e una di notte. Quella di notte è ricavata dal disegno di giorno: colori scuriti e bluastri, e finestre accese scelte a caso dalla maschera delle finestre. La pagina passa dall'una all'altra secondo il sole di Bologna, all'alba e al tramonto. Lampioni, insegne e luminarie sono disegnati sopra.</p>
+<figure><img src="images/giorno-notte.webp" width="1212" height="500" alt="La stessa vista attorno alle Due Torri di giorno e di notte, con la Torre degli Asinelli illuminata di rosso"><figcaption>Attorno alle Due Torri alle 11 e alle 21:30 del 18 dicembre. A Natale l'Asinelli si accende di rosso.</figcaption></figure>
+
+<h3 id="provincia">La provincia</h3>
+<p>Attorno al Comune c'è il resto della Città metropolitana: 3.680 km² e 54 comuni, a 2 pixel per metro, un quarto del dettaglio della città. Qui non c'è un rilievo laser, quindi il programma usa dati più grossolani: terreno TINITALY a 10 m, ortofoto AGEA a 1 m, edifici da OpenStreetMap (circa 219.000 sagome). L'altezza viene da OpenStreetMap quando c'è, altrimenti dal numero di piani o dal tipo di edificio; i tetti sono a padiglione, i capannoni quasi piatti. Dentro il confine comunale il render della provincia è trasparente. La pagina lo disegna sopra la città, così i colli in primo piano coprono quello che sta dietro.</p>
+<figure><img src="images/provincia.webp" width="990" height="540" alt="Una zona della provincia con capannoni, un campo sportivo, case basse, alberi e la ferrovia"><figcaption>La provincia nel render, prima dell'inchiostro: edifici da OpenStreetMap, colori dall'ortofoto AGEA, alberi dalla mappa delle chiome.</figcaption></figure>
+
+<h3 id="storia">Bologna nella storia</h3>
+<p>Il pulsante rosso in basso a destra apre una linea del tempo, sul modello di Tiny Rome. Ogni tappa porta la vista sul posto e ridisegna sopra la città di oggi quello che non c'è più, in 3D, con una scheda breve, le fonti e che cosa è stimato.</p>
+<ul>
+<li><b>XII-XIII secolo, le torri.</b> Cento torri in piedi insieme: le 26 che esistono ancora, le 57 scomparse del censimento <a href="https://opendata.comune.bologna.it/explore/dataset/origini-di-bologna-torri/">Origini di Bologna</a> (open data del Comune, CC BY 4.0), 2 resti segnati in OpenStreetMap e 15 torri in posizione ipotetica, senza nome, sopra edifici della cerchia del Mille. Le altezze non sono note: sono stimate dalla larghezza della base, tra 34 e 64 m (case-torri 22 m). Base in selenite e coronamento merlato come nelle vedute antiche.</li>
+<li><b>1327-1906, la terza cerchia.</b> Le mura, i baraccani e le porte abbattute, dal tracciato della stessa mappa storica: i poligoni sottili diventano una linea di mezzo, tagliata in pezzi da 6 m: muro di 8,5 m con lo zoccolo a scarpa, parapetto merlato verso l'esterno e grandi archi sul lato verso la città, come nelle foto prima della demolizione. Le porte che esistono ancora sono già nel disegno.</li>
+<li><b>1931, la funivia di San Luca.</b> Dal Ghisello, dove oggi c'è la fermata TPER “Funivia”, al Colle della Guardia, con due cabine arancioni e gialle, come nelle foto, che vanno e vengono. La vista segue una cabina finché non si trascina la mappa. Stazione a monte e pilone sono stimati.</li>
+</ul>
+<p>Mura e torri sono nascoste solo da ciò che sta davanti a loro: le case costruite dopo sul loro sedime e gli alberi dei viali non le coprono, così si vede dove erano. Si può aprire una tappa direttamente con <code>#torri</code>, <code>#mura</code> o <code>#funivia</code> in fondo all'indirizzo.</p>
+
+<h3 id="feste">Le feste</h3>
+<p>Alcuni elementi compaiono solo nei loro giorni e si accendono al tramonto. Date, parole e figure sono in un file che si cambia a mano ogni anno; le date che non si trovano in una fonte sono segnate come stimate.</p>
+<ul>
+<li><b>Albero di Natale</b> in Piazza del Nettuno: un abete rosso di 21 metri arrivato da Marzabotto, dal 28 novembre al 7 febbraio.</li>
+<li><b>Torre degli Asinelli</b> illuminata di rosso, da fine novembre all'Epifania.</li>
+<li><b>Luminarie</b> con le canzoni: in via D'Azeglio “Giudizi universali” di Samuele Bersani, con due chitarre al neon; in via Indipendenza “Bologna” di Francesco Guccini; festoni in via Rizzoli e via Ugo Bassi. Nelle vie strette le scritte sono disegnate al filo dei tetti, più in alto del vero, per poterle leggere.</li>
+<li><b>Terra e Luna</b> di Luke Jerram in Piazza Maggiore, dal 21 al 26 dicembre (sulla mappa fino al 6 gennaio, tranne a Capodanno): due sfere di 7 metri. Helios, il Sole, è dentro San Petronio: dalla mappa se ne vede la luce dalle finestre e dal portone.</li>
+<li><b>Proiezioni per Andrea Pazienza</b> sulle facciate di Piazza Verdi, ogni mezz'ora la sera.</li>
+<li><b>Vecchione di Capodanno</b>: una versione semplificata di “Trabucco” disegnato da Altan. Resta in piazza fino alla mezzanotte del 31 dicembre, poi brucia davanti alla folla. Il fuoco è una simulazione di gas caldo: 60 fotogrammi in ciclo. Le braci restano fino alle 3.</li>
+</ul>
+<p>Si può vedere un momento qualsiasi aggiungendo l'ora all'indirizzo, per esempio <code>?ora=2027-01-01T00:02#vecchione</code>.</p>
+<figure><img src="images/feste.webp" width="1252" height="460" alt="Tre viste delle feste: l'Asinelli rossa, l'albero illuminato in Piazza del Nettuno, Terra e Luna in Piazza Maggiore, il rogo del Vecchione a mezzanotte con la folla"><figcaption>L'Asinelli rossa, l'albero in Piazza del Nettuno con Terra e Luna in Piazza Maggiore, il Vecchione che brucia a mezzanotte.</figcaption></figure>
+
+<h3 id="mano">Modellati a mano</h3>
+<p>Alcuni luoghi il rilievo non li rende bene e sono modellati a parte. La facciata di San Petronio ha il profilo dalla nuvola di punti e portali e marmi dalle fotografie. La Fontana del Nettuno è fatta di cubetti da 5 cm: misure dalla nuvola di punti, statue dalle foto. Il Crescentone ha la forma dal rilievo e il disegno del lastricato dalle foto, perché l'ortofoto fu scattata durante il cinema estivo, con le sedie in piazza. Anche San Silverio di Chiesa Nuova e il Tecnopolo DAMA sono costruiti a parte.</p>
+
+<h3 id="viva">La città che si muove</h3>
+<p>Sopra il disegno la pagina muove la città in diretta.</p>
+<ul>
+<li><b>Autobus.</b> Ogni corsa TPER segue il suo percorso secondo l'orario programmato. Non sono posizioni GPS e i ritardi non ci sono. I bus sono rossi come quelli TPER; sulle linee 13, 14, 32 e 33 passano i filobus snodati.</li>
+<li><b>Treni.</b> Arrivi e partenze di Bologna Centrale con il ritardo del momento, da ViaggiaTreno e Italo in viaggio. Ogni treno è assegnato a una linea secondo origine o destinazione e si muove lungo il binario vero in base all'orario. I modelli hanno la livrea di Frecciarossa, Italo, InterCity e regionali; quella dei regionali è indicativa.</li>
+<li><b>Aerei.</b> Posizione e quota trasmesse dagli aerei (ADS-B), ogni 5 secondi. Sopra gli 800 m la quota disegnata è compressa, quella vera è nella scheda.</li>
+<li><b>Auto, bici e pedoni</b> sono simulati. Le auto sono Fiat di vari modelli e colori.</li>
+<li><b>Meteo.</b> Dati Open-Meteo in circa 70 punti del territorio, riportati alla quota di ogni zona: dove fa abbastanza freddo la pioggia diventa neve.</li>
+<li><b>Marconi Express.</b> Percorso e quote del viadotto sono veri. Le corse seguono la <a href="https://www.marconiexpress.it/en/timetable">frequenza dichiarata</a>; le ore di punta sono stimate.</li>
+<li><b>Corno alle Scale.</b> Stato di piste e impianti e link alle webcam dal <a href="https://cornoallescale.org/">sito ufficiale</a>, tracciati da OpenStreetMap.</li>
+<li><b>Eventi.</b> Gli eventi del giorno vengono dall'agenda di Bologna Cultura, letta all'apertura della pagina. I segnaposti sono spenti: si accendono dai pulsanti in basso a destra.</li>
+</ul>
+<figure><img class="nudo" src="images/mezzi.webp?v=2" width="1600" height="2130" alt="Tavola dei modelli: auto Fiat di vari colori, bus TPER, filobus snodati, treni Frecciarossa, Italo, InterCity e regionali"><figcaption>I modelli dei mezzi: auto Fiat, bus TPER, filobus, e i treni nelle quattro livree.</figcaption></figure>
+
+<h3 id="agenti">Lavorare con agenti AI</h3>
+<p>I programmi sono stati scritti con l'aiuto di agenti AI: prima Codex, poi Claude Code. Gli agenti hanno scaricato e controllato i dati, scritto render e pagina, lanciato i lavori sulla GPU e fatto le prove con schermate della pagina. Le scelte visive le ha fatte Benedetta guardando i risultati. Quando una misura e lo sguardo non erano d'accordo, ha deciso lo sguardo.</p>
+
+<h3 id="vero">Cosa è vero e cosa no</h3>
+<ul>
+<li><b>Dai dati:</b> terreno e quote, posizione, pianta e altezza degli edifici, forma e colore dei tetti, alberi, strade e piazze, portici, confine comunale; orari di bus e treni, posizione degli aerei.</li>
+<li><b>Ricostruito:</b> finestre, porte, arcate e colori della maggior parte delle facciate; i pannelli dei capannoni; fuori dal Comune altezze e tetti degli edifici senza dati.</li>
+<li><b>Simulato:</b> finestre accese, una parte dei lampioni, auto, bici e pedoni, corse del Marconi Express, posizione dei treni lungo la linea.</li>
+<li>L'ortofoto è del 2024 e il rilievo di marzo 2026: i cantieri finiti dopo non ci sono, o sono disegnati come da progetto (il Tecnopolo DAMA).</li>
+</ul>
+
+<h3 id="stato">Stato del lavoro</h3>
+<p>Al 28 dicembre 2026. Il Comune ha circa 7.800 riquadri per direzione, la provincia circa 12.500.</p>
+<table>
+<tr><th>Parte</th><th>Render</th><th>Inchiostro</th></tr>
+<tr><td>Comune, quattro direzioni</td><td>finito</td><td>finito</td></tr>
+<tr><td>Provincia, quattro direzioni</td><td>finito</td><td>prima versione finita, a un quarto del dettaglio; ci stiamo ancora lavorando</td></tr>
+</table>
+
+<h2 id="privacy"><span>03</span>Dati e privacy</h2>
+<p>La mappa non ha account, non usa cookie e non raccoglie statistiche sulle visite.</p>
+<h3 id="dispositivo">Sul tuo dispositivo</h3>
+<p>Nella memoria locale del browser (<code>localStorage</code>) la pagina salva solo le tue preferenze: l'ultimo punto e zoom della vista, la lingua, che cosa mostrare (traffico, aerei, nomi, tipi di eventi) e quali pannelli sono aperti. Si cancellano svuotando i dati del sito nel browser. Il browser tiene anche in cache le tessere già viste.</p>
+<h3 id="richieste">Richieste ad altri servizi</h3>
+<p>Il sito ospita i caratteri, la mappa e i dati aggiornati. Le webcam si aprono sul sito del gestore solo seguendo il link. I siti esterni ricevono il tuo indirizzo IP quando li visiti.</p>
+<p>In produzione, finché la mappa è visibile, il browser invia un segnale ogni 30 secondi. Il server conserva solo l'ora dell'ultimo segnale di chiunque, per sospendere gli aggiornamenti rapidi dopo 90 secondi di inattività. Per limitare i download in massa, conta in memoria le richieste di tessere per indirizzo IP e azzera i contatori alla prima richiesta del nuovo giorno UTC. Il registro degli accessi è disattivato. I registri tecnici degli errori possono contenere indirizzi IP.</p>
+<p>Nella versione di sviluppo locale, il browser interroga direttamente il Comune per gli eventi e, se manca il meteo locale, Open-Meteo. Il server locale registra gli accessi.</p>
+<h3 id="non">Cosa non si raccoglie</h3>
+<p>Nessun nome o email, nessuna registrazione dello schermo o tracciamento tra siti. Le ricerche restano nel browser.</p>
+</div>
+
+<!-- ======================= ENGLISH ======================= -->
+<div class="l-en" lang="en">
+<h1>TinyBologna</h1>
+<p class="lead">The whole Comune of Bologna drawn in ink, from four sides, surrounded by the rest of the Metropolitan City. Buses follow the timetable, trains and planes are the real ones, and the light follows the time in Bologna.</p>
+<figure><img src="images/territorio.webp" width="1190" height="590" alt="View of the whole Comune of Bologna with the hills to the south and the plain to the north, surrounded by the other municipalities of the Metropolitan City"><figcaption>The whole Comune. Around it, the province at a quarter of the detail.</figcaption></figure>
+
+<h2 id="progetto-en"><span>01</span>The project</h2>
+<p>TinyBologna is a free, non-commercial map. It shows the city as an illustration you can explore: drag, zoom, rotate by 90 degrees, and search for a street, a stop or a monument. It is not an aerial photo: the shape of the city comes from data, the line work from an image model.</p>
+
+<h3 id="autori-en">Authors</h3>
+<p>Made by <a href="https://www.linkedin.com/in/benedetta-baldini/">Benedetta Baldini</a> and <a href="https://www.linkedin.com/in/lorenzo-lamberti/">Lorenzo Lamberti</a>.</p>
+
+<h3 id="simili-en">Related projects</h3>
+<p>The method comes from other isometric city maps, each with its own idea.</p>
+<table>
+<tr><th>Project</th><th>City</th><th>What we took from it</th></tr>
+<tr><td><a href="https://tiny.london/how/">Tiny London</a></td><td>London</td><td>The starting idea: an accurate 3D render, redrawn by an image model.</td></tr>
+<tr><td><a href="https://iso.sloptoronto.ca/how">Isometric Toronto</a></td><td>Toronto</td><td>Drawing in blocks that continue the ones already done, and multi-level tiles.</td></tr>
+<tr><td><a href="https://zurich.isomap.app/">Zürich, isometrisch</a></td><td>Zurich</td><td>The reference for the style, the four sides, and the city living on top of the drawing.</td></tr>
+<tr><td><a href="https://isometricistanbul.com/en/docs">Isometric Istanbul</a></td><td>Istanbul</td><td>This page: how to document data, method and privacy.</td></tr>
+<tr><td><a href="https://tinyrome.com/">Tiny Rome</a></td><td>Rome</td><td>Famous places to “fly” to, and the city's history told where it happened.</td></tr>
+<tr><td><a href="https://sezlab.dev/amsterdam/">Isometric Amsterdam</a></td><td>Amsterdam</td><td>A card for every building (year, height, photo), a year-built view, and a postcard of the view.</td></tr>
+<tr><td><a href="https://isocincy.com/">IsoCincy</a></td><td>Cincinnati</td><td>The rising river: water fills the real terrain up to the chosen level.</td></tr>
+</table>
+
+<h3 id="idee-en">Ideas from other projects</h3>
+<p>The first part is already there: the <b>Bologna through time</b> button opens a timeline with the vanished towers, the third ring of walls and the San Luca cable car (see below). The other ideas are the next ones to build.</p>
+<table>
+<tr><th>Idea</th><th>From</th><th>In Bologna</th></tr>
+<tr><td>Places</td><td>Tiny Rome</td><td>A list of places (towers, squares, churches, museums, the San Luca porticoes) that takes the view there, with a short card and a link to Bologna Welcome.</td></tr>
+<tr><td>History</td><td>Tiny Rome</td><td>Bologna's history in steps, each at the spot on the map where it happened: Roman Bononia, the rings of walls, the towers, the canals, the University.</td></tr>
+<tr><td>Building card</td><td>Isometric Amsterdam</td><td>Clicking a building shows its height (from the survey), its year or period of construction, and a photo with author and licence. Heights are already there; periods need a source from the Comune.</td></tr>
+<tr><td>Period view</td><td>Isometric Amsterdam</td><td>Buildings coloured by period: the medieval centre, late-19th-century Bolognina, the post-war districts.</td></tr>
+<tr><td>Postcard</td><td>Isometric Amsterdam</td><td>Save the view as an image and copy a link that reopens the map at the same spot and the same time.</td></tr>
+<tr><td>Rising water</td><td>IsoCincy</td><td>The Reno, the Savena and the streams buried under the city, like the Ravone, which flooded the streets in October 2024. The laser-survey terrain makes it possible to fill low areas with water; the areas at risk are in the hazard maps of the Po district flood risk management plan (PGRA). It should be shown as a scenario, not a forecast.</td></tr>
+</table>
+
+<h3 id="fonti-en">Data sources</h3>
+<p><b>Comune di Bologna.</b> The Comune publishes a 2026 LiDAR point cloud (about 40 points per square metre), a 2024 orthophoto at 10 cm, the municipal technical map with about 65,000 building parts and the porticoes, and the statistical areas. Terrain, roofs, trees, buildings, colours and the boundary come from these. The point cloud is only used to build the render; it is not published.</p>
+<p><b>OpenStreetMap.</b> Streets, railways, street lamps and place names. Outside the Comune, also building outlines, municipal borders and villages.</p>
+<p><b>Outside the Comune.</b> Terrain is INGV's TINITALY 1.1 at 10 m. Colours come from the AGEA 2023 orthophoto of the Emilia-Romagna Region, at 1 m. Tree heights come from the canopy height map by Meta and the World Resources Institute.</p>
+<p><b>Live data.</b> TPER timetables for buses, ViaggiaTreno and Italo in viaggio for trains, adsb.fi and adsbdb.com for planes, Open-Meteo for the weather, the Bologna Cultura agenda for events.</p>
+
+<h3 id="licenze-en">Sources and licences</h3>
+<table>
+<tr><th>Source</th><th>Used for</th><th>Holder</th><th>Licence or terms</th></tr>
+<tr><td>2026 LiDAR point cloud</td><td>Terrain, roofs, tree crowns</td><td>Comune di Bologna</td><td>No licence stated in the Comune's catalogue</td></tr>
+<tr><td>2024 orthophoto</td><td>Roof and ground colours</td><td>Comune di Bologna</td><td>ODbL</td></tr>
+<tr><td>Municipal technical map, statistical areas</td><td>Buildings, porticoes, boundary, districts</td><td>Comune di Bologna</td><td>CC BY 4.0</td></tr>
+<tr><td>Origini di Bologna</td><td>Vanished towers, walls and gates</td><td>Comune di Bologna</td><td>CC BY 4.0</td></tr>
+<tr><td>Bologna Cultura agenda</td><td>Today's events</td><td>Comune di Bologna</td><td>CC BY 4.0</td></tr>
+<tr><td>OpenStreetMap</td><td>Streets, names; buildings and borders outside the Comune</td><td>OpenStreetMap contributors</td><td>ODbL</td></tr>
+<tr><td>GTFS timetables</td><td>Buses</td><td>TPER</td><td>CC BY 3.0 IT</td></tr>
+<tr><td>TINITALY 1.1</td><td>Province terrain</td><td>INGV</td><td>CC BY 4.0</td></tr>
+<tr><td>AGEA 2023 orthophoto</td><td>Province colours</td><td>Emilia-Romagna Region, AGEA</td><td>No terms stated by the regional WMS service</td></tr>
+<tr><td>Canopy height v1</td><td>Province trees</td><td>Meta, World Resources Institute</td><td>CC BY 4.0</td></tr>
+<tr><td>adsb.fi, adsbdb.com</td><td>Planes and routes</td><td>adsb.fi, adsbdb</td><td>adsb.fi: personal, non-commercial use, with credit. adsbdb: routes may not be republished without permission</td></tr>
+<tr><td>ViaggiaTreno, Italo in viaggio</td><td>Train times and delays</td><td>Trenitalia, Italo</td><td>Personal, non-commercial consultation, according to the legal notes of Trenitalia and Italo</td></tr>
+<tr><td>Open-Meteo</td><td>Weather</td><td>Open-Meteo</td><td>Data CC BY 4.0; free service for non-commercial use only</td></tr>
+<tr><td>Corno alle Scale bulletin and webcam links</td><td>Snow card</td><td>Corno alle Scale SRL</td><td>No reuse without written permission</td></tr>
+<tr><td>Blue Marble; Solar System Scope textures</td><td>Earth, clouds and Moon</td><td>NASA; Solar System Scope</td><td>Public domain; CC BY 4.0</td></tr>
+<tr><td>Local generative model, similar to what <a href="https://tiny.london/">Tiny London</a> did</td><td>Ink drawing</td><td></td><td>Non-commercial use</td></tr>
+</table>
+
+<h2 id="metodo-en"><span>02</span>Method</h2>
+
+<h3 id="perche-en">Why a render before the drawing</h3>
+<p>An image model left to itself makes things up: it moves streets, adds floors, plants trees in squares. So the city is first rebuilt in 3D from the data and rendered as an image, with the right measurements. Only then does the model redraw it, and it is asked to move nothing.</p>
+<figure><img src="images/petronio.webp" width="1252" height="493" alt="Left, the 3D render of San Petronio and Piazza Maggiore; right, the same spot redrawn in ink"><figcaption>San Petronio and Piazza Maggiore, seen from the north-west. Left, the render rebuilt from data; right, the ink drawing of the same spot.</figcaption></figure>
+
+<h3 id="rilievo-en">The survey</h3>
+<p>From the point cloud (about 5.9 billion points over the Comune) a program derives, on a 10 cm grid, the terrain, the shape of the roof slopes and the height of tree crowns. Building outlines come from the technical map, colours from the orthophoto. The Comune's server sometimes delivers corrupted blocks of the cloud: every block is checked and downloaded again if needed. The grids take about 213 GB.</p>
+
+<h3 id="render-en">The render</h3>
+<p>The render is an orthographic isometric projection at 8 pixels per metre, in four directions: the city is seen from the south-east, north-east, north-west and south-west. Each tile is 1024 × 1024 pixels, that is 128 metres. Façades cannot be seen from above, so windows, doors, arcades and plaster are rebuilt according to the type of building. Next to each tile the render saves a mask with the surface type (ground, roof, wall, window, tree) and the depth: they hide vehicles behind buildings and light up windows at night.</p>
+
+<h3 id="stile-en">The style</h3>
+<p>The prompt says how to draw, never what: crisp ink lines, flat natural colours, soft shadows, midday light; fidelity first, nothing added. When it mentioned trees, the model planted them in Piazza Maggiore. Style choices were made by looking at the results, tile by tile, with Zurich as the reference: true building colours, no cartoon look, a sharp line even up close.</p>
+<figure><img src="images/strade.webp" width="1252" height="700" alt="Render and ink drawing of a part of the centre with narrow streets and tiled roofs"><figcaption>The same comparison in an area of narrow streets: the drawing follows the shapes of the render and only the line work changes.</figcaption></figure>
+
+<h3 id="inchiostro-en">The ink drawing</h3>
+<p>For the drawing we used a local generative model, similar to what <a href="https://tiny.london/">Tiny London</a> did, with no extra training: it receives the render as a reference image and redraws it in four steps. It runs on an NVIDIA L40S, booked through the server's Slurm queue. Tiles are drawn in blocks of 10 × 8, from the centre outwards: a block takes about 9-11 minutes, that is 7-8 seconds per tile, and goes on the page as soon as it is done. Where the ink is not ready yet, the page shows the render.</p>
+
+<h3 id="giunte-en">No seams</h3>
+<p>An image model draws 1024-pixel windows well, but two neighbouring windows drawn separately do not match. Here each block is a single latent image: the model works on it through windows overlapping every 896 pixels, shifted by 448 on every odd step, and the predictions are blended. Tiles already drawn around it stay fixed and the model sees them at every step, so the new block continues them. The noise depends only on position: redrawing the same block gives the same result.</p>
+
+<h3 id="tessere-en">Tiles and levels</h3>
+<p>The drawings become a pyramid of WebP tiles, from level 3 (8 pixels per metre) down to level -7, where the whole province fits on one screen. The page loads only the visible tiles at the level closest to the zoom. The four directions have separate tiles: rotating the view means switching to another drawing, not turning an image.</p>
+
+<h3 id="notte-en">Day and night</h3>
+<p>Every tile has a day and a night version. The night one is derived from the day drawing: darker, bluish colours, and lit windows picked at random from the window mask. The page switches between them following the sun in Bologna, at dawn and dusk. Street lamps, signs and festive lights are drawn on top.</p>
+<figure><img src="images/giorno-notte.webp" width="1212" height="500" alt="The same view around the Two Towers by day and by night, with the Asinelli tower lit in red"><figcaption>Around the Two Towers at 11:00 and 21:30 on 18 December. At Christmas the Asinelli is lit red.</figcaption></figure>
+
+<h3 id="provincia-en">The province</h3>
+<p>Around the Comune is the rest of the Metropolitan City: 3,680 km² and 54 municipalities, at 2 pixels per metre, a quarter of the city's detail. There is no laser survey here, so the program uses coarser data: TINITALY terrain at 10 m, AGEA orthophoto at 1 m, buildings from OpenStreetMap (about 219,000 outlines). Height comes from OpenStreetMap when present, otherwise from the number of floors or the building type; roofs are hipped, warehouses almost flat. Inside the municipal boundary the province render is transparent. The page draws it on top of the city, so hills in the foreground hide what lies behind.</p>
+<figure><img src="images/provincia.webp" width="990" height="540" alt="An area of the province with warehouses, a sports ground, low houses, trees and the railway"><figcaption>The province in the render, before the ink: buildings from OpenStreetMap, colours from the AGEA orthophoto, trees from the canopy map.</figcaption></figure>
+
+<h3 id="storia-en">Bologna through time</h3>
+<p>The red button at the bottom right opens a timeline, modelled on Tiny Rome. Each stop takes the view to the spot and redraws, in 3D over today's city, what is no longer there, with a short card, the sources and what is estimated.</p>
+<ul>
+<li><b>12th-13th century, the towers.</b> A hundred towers standing together: the 26 that still exist, the 57 vanished ones of the <a href="https://opendata.comune.bologna.it/explore/dataset/origini-di-bologna-torri/">Origini di Bologna</a> survey (Comune open data, CC BY 4.0), 2 remains marked in OpenStreetMap and 15 unnamed towers in hypothetical positions, on buildings within the 11th-century walls. Heights are unknown: they are estimated from the width of the base, 34 to 64 m (tower-houses 22 m). Selenite base and crenellated crown as in old views.</li>
+<li><b>1327-1906, the third ring.</b> The walls, the guard turrets and the demolished gates, from the course in the same historical map: the thin polygons become a centre line, cut into 6 m pieces: an 8.5 m wall with a battered base, a crenellated parapet on the outside and large arches on the city side, as in photos taken before the demolition. The gates that still exist are already in the drawing.</li>
+<li><b>1931, the San Luca cable car.</b> From Ghisello, where today the TPER “Funivia” stop stands, to the Colle della Guardia, with two orange and yellow cabins, as in photos, going back and forth. The view follows a cabin until you drag the map. Top station and pylon are estimated.</li>
+</ul>
+<p>Walls and towers are hidden only by what stands in front of them: houses built later on their footprint and the trees of the ring road do not cover them, so you can see where they stood. A stop can be opened directly with <code>#torri</code>, <code>#mura</code> or <code>#funivia</code> at the end of the address.</p>
+
+<h3 id="feste-en">Festivities</h3>
+<p>Some elements appear only on their days and light up at dusk. Dates, words and figures are in a file edited by hand each year; dates not found in a source are marked as estimated.</p>
+<ul>
+<li><b>Christmas tree</b> in Piazza del Nettuno: a 21-metre spruce from Marzabotto, from 28 November to 7 February.</li>
+<li><b>The Asinelli tower</b> lit red, from late November to Epiphany.</li>
+<li><b>Street lights</b> with songs: in via D'Azeglio, Samuele Bersani's “Giudizi universali”, with two neon guitars; in via Indipendenza, Francesco Guccini's “Bologna”; garlands in via Rizzoli and via Ugo Bassi. In narrow streets the words are drawn at roof level, higher than in reality, so they can be read.</li>
+<li><b>Earth and Moon</b> by Luke Jerram in Piazza Maggiore, 21-26 December (on the map until 6 January, except at New Year): two 7-metre spheres. Helios, the Sun, is inside San Petronio: on the map you see its light from the windows and the door.</li>
+<li><b>Projections for Andrea Pazienza</b> on the façades of Piazza Verdi, every half hour in the evening.</li>
+<li><b>The New Year's Vecchione</b>: a simplified version of “Trabucco” designed by Altan. It stands in the square until midnight on 31 December, then burns in front of the crowd. The fire is a hot-gas simulation: 60 frames in a loop. The embers last until 3 am.</li>
+</ul>
+<p>Any moment can be previewed by adding the time to the address, for example <code>?ora=2027-01-01T00:02#vecchione</code>.</p>
+<figure><img src="images/feste.webp" width="1252" height="460" alt="Three festive views: the red Asinelli, the lit tree in Piazza del Nettuno, Earth and Moon in Piazza Maggiore, the Vecchione burning at midnight with the crowd"><figcaption>The red Asinelli, the tree in Piazza del Nettuno with Earth and Moon in Piazza Maggiore, the Vecchione burning at midnight.</figcaption></figure>
+
+<h3 id="mano-en">Hand-modelled</h3>
+<p>Some places are not rendered well by the survey and are modelled separately. The façade of San Petronio has its profile from the point cloud and its portals and marble from photographs. The Fountain of Neptune is built from 5 cm cubes: measurements from the point cloud, statues from photos. The Crescentone takes its shape from the survey and its paving pattern from photos, because the orthophoto was taken during the summer cinema, with chairs on the square. San Silverio di Chiesa Nuova and the Tecnopolo DAMA are also built separately.</p>
+
+<h3 id="viva-en">The moving city</h3>
+<p>On top of the drawing, the page moves the city live.</p>
+<ul>
+<li><b>Buses.</b> Each TPER trip follows its route according to the scheduled timetable. These are not GPS positions and delays are not included. Buses are red like TPER's; trolleybuses run on lines 13, 14, 32 and 33.</li>
+<li><b>Trains.</b> Arrivals and departures at Bologna Centrale with the current delay, from ViaggiaTreno and Italo in viaggio. Each train is assigned to a line by origin or destination and moves along the real track according to the timetable. The models wear Frecciarossa, Italo, InterCity and regional liveries; the regional one is approximate.</li>
+<li><b>Planes.</b> Position and altitude broadcast by the aircraft (ADS-B), every 5 seconds. Above 800 m the drawn altitude is compressed; the true one is in the card.</li>
+<li><b>Cars, bikes and pedestrians</b> are simulated. Cars are Fiats of various models and colours.</li>
+<li><b>Weather.</b> Open-Meteo data at about 70 points, adjusted to the height of each area: where it is cold enough, rain turns to snow.</li>
+<li><b>Marconi Express.</b> The route and the heights of the viaduct are real. Runs follow the <a href="https://www.marconiexpress.it/en/timetable">stated frequency</a>; peak hours are estimated.</li>
+<li><b>Corno alle Scale.</b> Status of runs and lifts and links to webcams from the <a href="https://cornoallescale.org/">official site</a>, routes from OpenStreetMap.</li>
+<li><b>Events.</b> Today's events come from the Bologna Cultura agenda, read when the page opens. Markers are off by default: turn them on with the buttons at the bottom right.</li>
+</ul>
+<figure><img class="nudo" src="images/mezzi.webp?v=2" width="1600" height="2130" alt="Sheet of vehicle models: Fiat cars in several colours, TPER buses, articulated trolleybuses, Frecciarossa, Italo, InterCity and regional trains"><figcaption>The vehicle models: Fiat cars, TPER buses, trolleybuses, and trains in the four liveries.</figcaption></figure>
+
+<h3 id="agenti-en">Working with AI agents</h3>
+<p>The programs were written with the help of AI agents: first Codex, then Claude Code. The agents downloaded and checked the data, wrote the render and the page, ran the GPU jobs and tested with screenshots of the page. The visual choices were made by the author by looking at the results. When a measurement and the eye disagreed, the eye decided.</p>
+
+<h3 id="vero-en">What is real and what is not</h3>
+<ul>
+<li><b>From data:</b> terrain and elevations, position, footprint and height of buildings, roof shape and colour, trees, streets and squares, porticoes, the municipal boundary; bus and train timetables, aircraft positions.</li>
+<li><b>Rebuilt:</b> windows, doors, arcades and colours of most façades; warehouse panels; outside the Comune, heights and roofs of buildings without data.</li>
+<li><b>Simulated:</b> lit windows, some street lamps, cars, bikes and pedestrians, Marconi Express runs, train positions along the line.</li>
+<li>The orthophoto is from 2024 and the survey from March 2026: building sites finished later are missing, or drawn as designed (the Tecnopolo DAMA).</li>
+</ul>
+
+<h3 id="stato-en">Progress</h3>
+<p>As of 28 December 2026. The Comune has about 7,800 tiles per direction, the province about 12,500.</p>
+<table>
+<tr><th>Part</th><th>Render</th><th>Ink</th></tr>
+<tr><td>Comune, four directions</td><td>done</td><td>done</td></tr>
+<tr><td>Province, four directions</td><td>done</td><td>first version done, at a quarter of the detail; still a work in progress</td></tr>
+</table>
+
+<h2 id="privacy-en"><span>03</span>Data and privacy</h2>
+<p>The map has no accounts, uses no cookies and collects no visit statistics.</p>
+<h3 id="dispositivo-en">On your device</h3>
+<p>In the browser's local storage (<code>localStorage</code>) the page saves only your preferences: the last position and zoom of the view, the language, what to show (traffic, planes, names, kinds of events), and which panels are open. They are deleted by clearing the site's data in the browser. The browser also caches tiles already seen.</p>
+<h3 id="richieste-en">Requests to other services</h3>
+<p>The site hosts its fonts, map and data feeds. Webcam links open the operator’s site only when clicked. External sites receive your IP address when you visit them.</p>
+<p>In production, a visible map sends a signal every 30 seconds. The server keeps only the time of the most recent signal across all visitors to pause frequent updates after 90 seconds of inactivity. To slow bulk downloads, it counts tile requests per IP address in memory and clears the counters on the first request of each new UTC day. Access logging is off. Technical error logs may contain IP addresses.</p>
+<p>In local development, the browser contacts the Comune for events and Open-Meteo if local weather is missing. The local server logs access.</p>
+<h3 id="non-en">What is not collected</h3>
+<p>No names, emails, screen recordings or cross-site tracking. Searches stay in your browser.</p>
+</div>
+</main>
+</div>
+
+<footer>
+  <span class="l-it">TinyBologna · realizzata da <a href="https://www.linkedin.com/in/benedetta-baldini/">Benedetta Baldini</a> e <a href="https://www.linkedin.com/in/lorenzo-lamberti/">Lorenzo Lamberti</a> · dati Comune di Bologna, TPER, © OpenStreetMap contributors, INGV, Regione Emilia-Romagna e AGEA, Meta e WRI</span>
+  <span class="l-en">TinyBologna · made by <a href="https://www.linkedin.com/in/benedetta-baldini/">Benedetta Baldini</a> and <a href="https://www.linkedin.com/in/lorenzo-lamberti/">Lorenzo Lamberti</a> · data Comune di Bologna, TPER, © OpenStreetMap contributors, INGV, Emilia-Romagna Region and AGEA, Meta and WRI</span>
+</footer>
+<script>
+let L;try{L=localStorage.getItem('bo-lingua')}catch(e){}
+if(!L)L=(navigator.language||'it').toLowerCase().startsWith('it')?'it':'en';
+const metti=l=>{document.documentElement.lang=l;document.title=l==='en'?'TinyBologna · Docs':'TinyBologna · Documentazione'};metti(L);
+document.getElementById('lang').onclick=()=>{L=L==='en'?'it':'en';metti(L);try{localStorage.setItem('bo-lingua',L)}catch(e){}};
+</script>
+</body>
+</html>

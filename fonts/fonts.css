@@ -1,0 +1,11 @@
+@font-face {
+  font-family: Archivo;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(archivo.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Patrick Hand";
+  font-display: swap;
+  src: url(patrickhand.woff2) format("woff2");
+}
