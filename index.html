@@ -56,7 +56,7 @@ footer{border-top:1px solid var(--line);padding:28px max(20px,calc(50% - 600px))
     <p><span>01</span>Il progetto</p>
     <a href="#autori">Autori</a><a href="#simili">Progetti simili</a><a href="#idee">Idee da altri progetti</a><a href="#fonti">Fonti dei dati</a><a href="#licenze">Fonti e licenze</a>
     <p><span>02</span>Metodo</p>
-    <a href="#perche">Perché un render prima del disegno</a><a href="#rilievo">Il rilievo</a><a href="#render">Il render</a><a href="#stile">Lo stile</a><a href="#inchiostro">Il disegno a inchiostro</a><a href="#giunte">Senza giunte</a><a href="#tessere">Tessere e livelli</a><a href="#notte">Giorno e notte</a><a href="#provincia">La provincia</a><a href="#storia">Bologna nella storia</a><a href="#feste">Le feste</a><a href="#mano">Modellati a mano</a><a href="#viva">La città che si muove</a><a href="#agenti">Lavorare con agenti AI</a><a href="#vero">Cosa è vero e cosa no</a><a href="#stato">Stato del lavoro</a>
+    <a href="#perche">Perché un render prima del disegno</a><a href="#rilievo">Il rilievo</a><a href="#render">Il render</a><a href="#stile">Lo stile</a><a href="#inchiostro">Il disegno a inchiostro</a><a href="#giunte">Senza giunte</a><a href="#tessere">Tessere e livelli</a><a href="#notte">Giorno e notte</a><a href="#provincia">La provincia</a><a href="#storia">Bologna nella storia</a><a href="#feste">Le feste</a><a href="#mano">Modellati a mano</a><a href="#viva">La città che si muove</a><a href="#agenti">Lavorare con agenti AI</a><a href="#vero">Cosa è vero e cosa no</a><a href="#stato">Stato del lavoro</a><a href="#next">Next: i prossimi passi</a>
     <p><span>03</span>Dati e privacy</p>
     <a href="#dispositivo">Sul tuo dispositivo</a><a href="#richieste">Richieste ad altri servizi</a><a href="#non">Cosa non si raccoglie</a>
   </div>
@@ -64,7 +64,7 @@ footer{border-top:1px solid var(--line);padding:28px max(20px,calc(50% - 600px))
     <p><span>01</span>The project</p>
     <a href="#autori-en">Authors</a><a href="#simili-en">Related projects</a><a href="#idee-en">Ideas from other projects</a><a href="#fonti-en">Data sources</a><a href="#licenze-en">Sources and licences</a>
     <p><span>02</span>Method</p>
-    <a href="#perche-en">Why a render before the drawing</a><a href="#rilievo-en">The survey</a><a href="#render-en">The render</a><a href="#stile-en">The style</a><a href="#inchiostro-en">The ink drawing</a><a href="#giunte-en">No seams</a><a href="#tessere-en">Tiles and levels</a><a href="#notte-en">Day and night</a><a href="#provincia-en">The province</a><a href="#storia-en">Bologna through time</a><a href="#feste-en">Festivities</a><a href="#mano-en">Hand-modelled</a><a href="#viva-en">The moving city</a><a href="#agenti-en">Working with AI agents</a><a href="#vero-en">What is real and what is not</a><a href="#stato-en">Progress</a>
+    <a href="#perche-en">Why a render before the drawing</a><a href="#rilievo-en">The survey</a><a href="#render-en">The render</a><a href="#stile-en">The style</a><a href="#inchiostro-en">The ink drawing</a><a href="#giunte-en">No seams</a><a href="#tessere-en">Tiles and levels</a><a href="#notte-en">Day and night</a><a href="#provincia-en">The province</a><a href="#storia-en">Bologna through time</a><a href="#feste-en">Festivities</a><a href="#mano-en">Hand-modelled</a><a href="#viva-en">The moving city</a><a href="#agenti-en">Working with AI agents</a><a href="#vero-en">What is real and what is not</a><a href="#stato-en">Progress</a><a href="#next-en">Next</a>
     <p><span>03</span>Data and privacy</p>
     <a href="#dispositivo-en">On your device</a><a href="#richieste-en">Requests to other services</a><a href="#non-en">What is not collected</a>
   </div>
@@ -226,13 +226,19 @@ footer{border-top:1px solid var(--line);padding:28px max(20px,calc(50% - 600px))
 <tr><td>Provincia, quattro direzioni</td><td>finito</td><td>prima versione finita, a un quarto del dettaglio; ci stiamo ancora lavorando</td></tr>
 </table>
 
+<h3 id="next">Next: i prossimi passi</h3>
+<ul>
+<li><b>Città metropolitana di Bologna (la provincia).</b> Oggi ha un quarto del dettaglio della città: è la prossima parte su cui lavoriamo.</li>
+<li><b>Bologna Through Time (Bologna nella storia).</b> Oggi mostra le torri scomparse, le mura e la funivia di San Luca: vogliamo ampliarla.</li>
+</ul>
+
 <h2 id="privacy"><span>03</span>Dati e privacy</h2>
 <p>La mappa non ha account, non usa cookie e non raccoglie statistiche sulle visite.</p>
 <h3 id="dispositivo">Sul tuo dispositivo</h3>
 <p>Nella memoria locale del browser (<code>localStorage</code>) la pagina salva solo le tue preferenze: l'ultimo punto e zoom della vista, la lingua, che cosa mostrare (traffico, aerei, nomi, tipi di eventi) e quali pannelli sono aperti. Si cancellano svuotando i dati del sito nel browser. Il browser tiene anche in cache le tessere già viste.</p>
 <h3 id="richieste">Richieste ad altri servizi</h3>
 <p>Il sito ospita i caratteri, la mappa e i dati aggiornati. Le webcam si aprono sul sito del gestore solo seguendo il link. I siti esterni ricevono il tuo indirizzo IP quando li visiti.</p>
-<p>In produzione, finché la mappa è visibile, il browser invia un segnale ogni 30 secondi. Il server conserva solo l'ora dell'ultimo segnale di chiunque, per sospendere gli aggiornamenti rapidi dopo 90 secondi di inattività. Per limitare i download in massa, conta in memoria le richieste di tessere per indirizzo IP e azzera i contatori alla prima richiesta del nuovo giorno UTC. Il registro degli accessi è disattivato. I registri tecnici degli errori possono contenere indirizzi IP.</p>
+<p>In produzione, finché la mappa è visibile, il browser invia un segnale ogni 30 secondi. Il server conserva solo l'ora dell'ultimo segnale di chiunque, per sospendere gli aggiornamenti rapidi dopo 90 secondi di inattività. Per limitare i download in massa, conta in memoria (RAM) le richieste di tessere per indirizzo IP, o per rete IPv6, e azzera i contatori alla prima richiesta del nuovo giorno UTC. Conserva anche il totale delle tessere inviate oggi, senza indirizzi. Il registro degli accessi è disattivato. I registri tecnici degli errori possono contenere indirizzi IP.</p>
 <p>Nella versione di sviluppo locale, il browser interroga direttamente il Comune per gli eventi e, se manca il meteo locale, Open-Meteo. Il server locale registra gli accessi.</p>
 <h3 id="non">Cosa non si raccoglie</h3>
 <p>Nessun nome o email, nessuna registrazione dello schermo o tracciamento tra siti. Le ricerche restano nel browser.</p>
@@ -393,13 +399,19 @@ footer{border-top:1px solid var(--line);padding:28px max(20px,calc(50% - 600px))
 <tr><td>Province, four directions</td><td>done</td><td>first version done, at a quarter of the detail; still a work in progress</td></tr>
 </table>
 
+<h3 id="next-en">Next</h3>
+<ul>
+<li><b>Metropolitan City of Bologna (the province).</b> Today it has a quarter of the city's detail: it is the next part we are working on.</li>
+<li><b>Bologna Through Time.</b> Today it shows the vanished towers, the city walls and the San Luca cable car: we want to expand it.</li>
+</ul>
+
 <h2 id="privacy-en"><span>03</span>Data and privacy</h2>
 <p>The map has no accounts, uses no cookies and collects no visit statistics.</p>
 <h3 id="dispositivo-en">On your device</h3>
 <p>In the browser's local storage (<code>localStorage</code>) the page saves only your preferences: the last position and zoom of the view, the language, what to show (traffic, planes, names, kinds of events), and which panels are open. They are deleted by clearing the site's data in the browser. The browser also caches tiles already seen.</p>
 <h3 id="richieste-en">Requests to other services</h3>
 <p>The site hosts its fonts, map and data feeds. Webcam links open the operator’s site only when clicked. External sites receive your IP address when you visit them.</p>
-<p>In production, a visible map sends a signal every 30 seconds. The server keeps only the time of the most recent signal across all visitors to pause frequent updates after 90 seconds of inactivity. To slow bulk downloads, it counts tile requests per IP address in memory and clears the counters on the first request of each new UTC day. Access logging is off. Technical error logs may contain IP addresses.</p>
+<p>In production, a visible map sends a signal every 30 seconds. The server keeps only the time of the most recent signal across all visitors to pause frequent updates after 90 seconds of inactivity. To slow bulk downloads, it counts tile requests in memory (RAM) per IP address, or per IPv6 network, and clears the counters on the first request of each new UTC day. It also keeps the total number of tiles sent today, without addresses. Access logging is off. Technical error logs may contain IP addresses.</p>
 <p>In local development, the browser contacts the Comune for events and Open-Meteo if local weather is missing. The local server logs access.</p>
 <h3 id="non-en">What is not collected</h3>
 <p>No names, emails, screen recordings or cross-site tracking. Searches stay in your browser.</p>
